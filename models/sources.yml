@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: snowflake_raw  # This is a nickname for your source database/schema
+    database: dbt_database  # Put your actual Snowflake Database name here
+    schema: dpt_schema            # Put your actual Snowflake Schema name here
+    tables:
+      - name: CUSTOMERS
+        description: "Existing customers table in Snowflake"
+        data_tests:
+          - unique:
+              column_name: CUSTOMERID
+          - not_null:
+              column_name: CUSTOMERID
+
+      - name: ORDERS
+        description: "Existing orders table in Snowflake"
+        data_tests:
+          - unique:
+              column_name: ORDERID
+          - not_null:
+              column_name: ORDERID
