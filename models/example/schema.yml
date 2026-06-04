@@ -19,3 +19,13 @@ models:
         data_tests:
           - unique
           - not_null
+    # for the fact orders mart 
+  - name: fact_orders
+    description: "A central mart table containing detailed order transactions joined with customer attributes."
+    columns:
+      - name: order_id
+        description: "The primary key of the mart. Must be unique and not null."
+        data_tests:
+          - unique
+          - not_null
+

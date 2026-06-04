@@ -20,3 +20,19 @@ sources:
               column_name: ORDERID
           - not_null:
               column_name: ORDERID
+    
+  - name: s3_raw_data  # new source block for S3 data
+    database: NEWDB 
+    schema: PUBLIC      
+    tables:
+      - name: customers            
+        description: "Raw customer data ingested directly from AWS S3"
+        columns:
+          - name: '"Customer Id"'     # << We will write column name having spaces like this
+            data_tests:
+              - unique
+              - not_null
+
+          - name: '"First Name"'      
+            data_tests:
+              - not_null
